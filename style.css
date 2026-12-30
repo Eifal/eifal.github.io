@@ -296,6 +296,87 @@ section {
     }
 }
 
+.cursor {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    user-select: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.18s ease, visibility 0.18s;
+}
+
+.cursor.is-visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.cursor-arrow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    color: var(--accent);
+    transform-origin: 0 0;
+    will-change: transform;
+    transition: color 0.2s ease;
+}
+
+.cursor-arrow svg {
+    display: block;
+    width: 2.2rem;
+    height: 2.2rem;
+    overflow: visible;
+    filter: drop-shadow(0 0 8px rgba(101, 129, 205, 0.55));
+    transform-origin: 2px 2px;
+    transition: transform 0.18s ease;
+}
+
+.cursor.is-down .cursor-arrow svg {
+    transform: scale(0.82);
+}
+
+.cursor-label {
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 0.62rem 1.15rem 0.26rem;
+    border-radius: 999px;
+    background-color: var(--accent);
+    color: var(--bg);
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    transform-origin: 0 50%;
+    will-change: transform;
+    box-shadow: 0 0 18px rgba(101, 129, 205, 0.4), 0 4px 14px rgba(0, 0, 0, 0.35);
+    transition: background-color 0.2s ease;
+}
+
+.cursor.is-hover .cursor-arrow {
+    color: #93a8e8;
+}
+
+.cursor.is-hover .cursor-label {
+    background-color: #93a8e8;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    html.has-custom-cursor,
+    html.has-custom-cursor * {
+        cursor: none;
+    }
+}
+
+@media (hover: none), (pointer: coarse) {
+    .cursor {
+        display: none;
+    }
+}
+
 @media (hover: hover) {
 
     .logo:hover {
