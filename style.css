@@ -2,7 +2,7 @@
 
 :root {
     --accent: #6581cd;
-    --bg: #000000;
+    --bg: #070b16;
     --page-padding: clamp(2rem, 6vw, 10rem);
 }
 
@@ -43,7 +43,7 @@ header {
     left: 0;
     width: 100%;
     padding: clamp(1.6rem, 3vh, 2.4rem) var(--page-padding);
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0));
+    background: linear-gradient(180deg, rgba(7, 11, 22, 0.92), rgba(7, 11, 22, 0));
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -117,10 +117,20 @@ section {
     justify-content: center;
     align-items: center;
     gap: clamp(3rem, 6vw, 9rem);
-    background-color: var(--bg);
+    background: radial-gradient(circle at 50% 45%, #10172d 0%, var(--bg) 70%);
+}
+
+.home > canvas {
+    opacity: 0.78;
+}
+
+.home > span {
+    display: none;
 }
 
 .home-content {
+    position: relative;
+    z-index: 1;
     min-width: 0;
     max-width: 64rem;
 }
@@ -150,6 +160,8 @@ section {
 }
 
 .home-img {
+    position: relative;
+    z-index: 1;
     flex-shrink: 0;
     border-radius: 50%;
 }
@@ -219,7 +231,7 @@ section {
     position: relative;
     color: var(--accent);
     opacity: 0;
-    animation: word-cycle 20s infinite;
+    animation: word-cycle 20s step-end infinite;
 }
 
 .typing-text .word:nth-child(1) {
