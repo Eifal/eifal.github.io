@@ -208,18 +208,41 @@ section {
     box-shadow: 0 0 25px var(--accent);
 }
 
-.typing-text span {
+.typing-text .words {
+    display: inline-grid;
+    text-align: left;
+}
+
+.typing-text .word {
+    grid-area: 1 / 1;
+    justify-self: start;
     position: relative;
-    display: inline-block;
-}
-
-.typing-text span::before {
-    content: "Productive";
     color: var(--accent);
-    animation: words 20s infinite;
+    opacity: 0;
+    animation: word-cycle 20s infinite;
 }
 
-.typing-text span::after {
+.typing-text .word:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.typing-text .word:nth-child(2) {
+    animation-delay: 4s;
+}
+
+.typing-text .word:nth-child(3) {
+    animation-delay: 8s;
+}
+
+.typing-text .word:nth-child(4) {
+    animation-delay: 12s;
+}
+
+.typing-text .word:nth-child(5) {
+    animation-delay: 16s;
+}
+
+.typing-text .word::after {
     content: "";
     position: absolute;
     top: 0.12em;
@@ -248,31 +271,16 @@ section {
     }
 }
 
-@keyframes words {
+@keyframes word-cycle {
 
     0%,
-    20% {
-        content: "Productive";
+    19% {
+        opacity: 1;
     }
 
-    21%,
-    40% {
-        content: "a Developer";
-    }
-
-    41%,
-    60% {
-        content: "Creative";
-    }
-
-    61%,
-    80% {
-        content: "an AOSP Dev";
-    }
-
-    81%,
+    20%,
     100% {
-        content: "Better";
+        opacity: 0;
     }
 }
 
@@ -337,12 +345,16 @@ section {
         transition-duration: 0.01ms !important;
     }
 
-    .typing-text span::before {
+    .typing-text .word {
         animation: none;
-        content: "Productive";
+        opacity: 0;
     }
 
-    .typing-text span::after {
+    .typing-text .word:first-child {
+        opacity: 1;
+    }
+
+    .typing-text .word::after {
         animation: none;
     }
 }
